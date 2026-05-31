@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shuchi Handlooms – Fine Furnishings, Ghaziabad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #1a1a1a;
+      --soft:     #5a5a5a;
+      --muted:    #9a9a9a;
+      --rule:     #e4e0db;
+      --bg:       #faf9f7;
+      --white:    #ffffff;
+      --plum:     #7b4fa6;
+      --plum-lt:  #c9a8e8;
+      --plum-pale:#f3eefb;
+      --accent:   #a86dbf;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250,249,247,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--plum); font-style: italic; }
+
+    .nav-links {
+      display: flex; gap: 2.4rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--plum); }
+
+    .nav-cta {
+      background: var(--plum);
+      color: #fff !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      padding: 120px 6vw 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 45%;
+      height: 100%;
+      background: var(--plum-pale);
+      z-index: 0;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--plum);
+      margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--plum);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 1.6rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--plum);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--soft);
+      max-width: 420px;
+      margin-bottom: 2.8rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--plum);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.22s, transform 0.18s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1.5px solid var(--plum);
+      color: var(--plum);
+      padding: 0.85rem 2rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.22s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--plum); color: #fff; }
+
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hero-monogram {
+      width: 280px; height: 280px;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      box-shadow: 0 8px 48px rgba(123,79,166,0.1);
+    }
+
+    .monogram-letters {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      font-weight: 300;
+      color: var(--plum-lt);
+      line-height: 1;
+      letter-spacing: -0.08em;
+      user-select: none;
+    }
+
+    .monogram-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    /* ── STRIP ── */
+    .category-strip {
+      background: var(--plum);
+      padding: 1rem 6vw;
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .category-strip::-webkit-scrollbar { display: none; }
+
+    .strip-item {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      white-space: nowrap;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .strip-item::after {
+      content: '·';
+      color: rgba(255,255,255,0.3);
+    }
+    .strip-item:last-child::after { display: none; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 90px 6vw; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--plum);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .section-rule {
+      width: 48px; height: 1px;
+      background: var(--plum-lt);
+      margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-body {
+      color: var(--soft);
+      font-size: 0.97rem;
+      line-height: 1.85;
+    }
+
+    .about-body p + p { margin-top: 1.2rem; }
+
+    .stat-row {
+      display: flex; gap: 3rem; margin-top: 3rem; flex-wrap: wrap;
+    }
+
+    .stat { }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--plum);
+      line-height: 1;
+    }
+    .stat-desc {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--white); }
+
+    .products-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+
+    .products-desc {
+      color: var(--soft);
+      font-size: 0.97rem;
+      line-height: 1.8;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5px;
+      background: var(--rule);
+    }
+
+    .product-card {
+      background: var(--bg);
+      padding: 2.2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: background 0.22s;
+      cursor: default;
+    }
+    .product-card:hover { background: var(--plum-pale); }
+
+    .product-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .product-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── VISIT ── */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-blocks { display: flex; flex-direction: column; gap: 2.2rem; }
+
+    .contact-block {}
+    .contact-block-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .contact-block-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .contact-block-value a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-block-value a:hover { color: var(--plum); }
+
+    .person-row {
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .person {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 2rem;
+    }
+    .person-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+    .person-phone {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--plum);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .person-phone:hover { text-decoration: underline; }
+
+    .map-container {
+      border: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .map-container iframe {
+      width: 100%; height: 360px;
+      display: block; border: none;
+    }
+
+    .map-link {
+      display: block;
+      padding: 0.9rem 1.4rem;
+      background: var(--plum-pale);
+      border-top: 1px solid var(--rule);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--plum);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .map-link:hover { background: var(--plum); color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.55);
+      padding: 2.4rem 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .footer-brand span { color: var(--plum-lt); font-style: italic; }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 0;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 100px;
+      }
+      .hero::before { display: none; }
+      .hero-visual { display: none; }
+
+      .about-grid,
+      .products-intro,
+      .visit-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .nav-links { display: none; }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow { animation: fadeUp 0.7s ease both; }
+    .hero h1      { animation: fadeUp 0.7s 0.12s ease both; }
+    .hero-sub     { animation: fadeUp 0.7s 0.22s ease both; }
+    .hero-actions { animation: fadeUp 0.7s 0.32s ease both; }
+    .hero-visual  { animation: fadeUp 0.9s 0.18s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo"><span>Shuchi</span> Handlooms</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="tel:+919350199220" class="nav-cta">Call Now</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Est. Ghaziabad</div>
+    <h1>Fine Home<br><em>Furnishings</em><br>& Textiles</h1>
+    <p class="hero-sub">From hand-picked bedsheets and curtains to sofa covers and mattresses — Shuchi Handlooms brings quality fabric to your home.</p>
+    <div class="hero-actions">
+      <a href="#visit" class="btn-primary">Visit the Store</a>
+      <a href="#products" class="btn-outline">Our Products</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-monogram">
+      <div class="monogram-letters">DS</div>
+      <div class="monogram-label">Shuchi Handlooms</div>
+    </div>
+  </div>
+</section>
+
+<!-- Category strip -->
+<div class="category-strip">
+  <div class="strip-item">Bedsheets</div>
+  <div class="strip-item">Pillow Covers</div>
+  <div class="strip-item">Curtains</div>
+  <div class="strip-item">Sofa Covers</div>
+  <div class="strip-item">Mattresses</div>
+  <div class="strip-item">Cushion Covers</div>
+  <div class="strip-item">Table Linen</div>
+  <div class="strip-item">Bath Towels</div>
+  <div class="strip-item">& More</div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">A trusted name in home furnishings</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div>
+      <div class="about-body">
+        <p>Shuchi Handlooms is a Ghaziabad-based home furnishing store dedicated to bringing quality textiles and fabrics directly to your home. We stock a wide and carefully curated range of products — from everyday bedsheets and pillow covers to statement curtains and sofa covers.</p>
+        <p>We believe that a beautiful home starts with quality fabric. Every product in our store is chosen for its feel, durability, and design — so you can shop with confidence and go home happy.</p>
+        <p>Visit us at our showroom in Man Singh Centre, Ambedkar Road, and discover the difference that good fabric makes.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">100+</div>
+          <div class="stat-desc">Product Varieties</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-desc">Expert Owners</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1</div>
+          <div class="stat-desc">Dedicated Showroom</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── PRODUCTS ── -->
+<section id="products" class="products">
+  <div class="products-intro">
+    <div>
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Everything your home needs</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="products-desc">
+      We stock a comprehensive range of home furnishing products. Whether you're refreshing a bedroom, dressing up your living room, or outfitting a new home — we have you covered.
+    </div>
+  </div>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-icon">🛏️</div>
+      <div class="product-name">Bedsheets</div>
+      <div class="product-note">Single, double, king — cotton, microfibre & more</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🪆</div>
+      <div class="product-name">Pillows & Covers</div>
+      <div class="product-note">Comfortable fills, printed & plain covers</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🪟</div>
+      <div class="product-name">Curtains</div>
+      <div class="product-note">Blackout, sheer, eyelet & more styles</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🛋️</div>
+      <div class="product-name">Sofa Covers</div>
+      <div class="product-note">Stretch fit & tailored options for all sofas</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🛌</div>
+      <div class="product-name">Mattresses</div>
+      <div class="product-note">Foam, spring & orthopedic variants</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🧣</div>
+      <div class="product-name">Cushion Covers</div>
+      <div class="product-note">Decorative prints for every interior style</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🍽️</div>
+      <div class="product-name">Table Linen</div>
+      <div class="product-note">Tablecloths, runners & placemats</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🛁</div>
+      <div class="product-name">Bath Towels</div>
+      <div class="product-note">Soft, absorbent, long-lasting varieties</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">✨</div>
+      <div class="product-name">& Much More</div>
+      <div class="product-note">Visit the store for our full collection</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── VISIT ── -->
+<section id="visit">
+  <div class="visit-grid">
+    <div>
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title">Visit our showroom</h2>
+      <div class="section-rule"></div>
+
+      <div class="contact-blocks">
+        <div class="contact-block">
+          <div class="contact-block-label">Address</div>
+          <div class="contact-block-value">
+            Shop No. 9, Man Singh Centre,<br>
+            66, Ambedkar Road,<br>
+            Ghaziabad – 201001
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <div class="contact-block-label">Get in Touch</div>
+          <div class="person-row">
+            <div class="person">
+              <span class="person-name">Deepak Singhal</span>
+              <a href="tel:+919350199220" class="person-phone">+91 93501 99220</a>
+            </div>
+            <div class="person">
+              <span class="person-name">Saurabh Singhal</span>
+              <a href="tel:+919410411407" class="person-phone">+91 94104 11407</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <div class="contact-block-label">Quick Actions</div>
+          <div style="display:flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.3rem;">
+            <a href="tel:+919350199220" class="btn-primary" style="font-size:0.78rem; padding: 0.7rem 1.4rem;">📞 Call Deepak</a>
+            <a href="tel:+919410411407" class="btn-outline" style="font-size:0.78rem; padding: 0.7rem 1.4rem;">📞 Call Saurabh</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="map-container">
+        <iframe
+          src="https://maps.google.com/maps?q=Shop+No.+9+Man+Singh+Centre+66+Ambedkar+Road+Ghaziabad+201001&output=embed"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Shuchi Handlooms Location">
+        </iframe>
+        <a href="https://maps.app.goo.gl/buAa74ZUeZ31j2pz9" target="_blank" rel="noopener" class="map-link">
+          Open in Google Maps →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand"><span>Shuchi</span> Handlooms</div>
+  <div class="footer-copy">Shop No. 9, Man Singh Centre, Ambedkar Road, Ghaziabad – 201001</div>
+  <div class="footer-copy">© 2026 Shuchi Handlooms. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
